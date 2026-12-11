@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Priyanshu Mishra — Final GitHub Profile Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gh-bg: #ffffff;
+    --gh-canvas: #f6f8fa;
+    --gh-border: #d0d7de;
+    --gh-text: #1f2328;
+    --gh-muted: #656d76;
+    --gh-link: #0969da;
+    --gh-code-bg: rgba(175,184,193,0.2);
+    --gh-quote-border: #d0d7de;
+  }
+  [data-theme="dark"] {
+    --gh-bg: #0d1117;
+    --gh-canvas: #010409;
+    --gh-border: #30363d;
+    --gh-text: #e6edf3;
+    --gh-muted: #8b949e;
+    --gh-link: #58a6ff;
+    --gh-code-bg: rgba(110,118,129,0.25);
+    --gh-quote-border: #30363d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    background: var(--gh-canvas);
+    color: var(--gh-text);
+  }
+  .toolbar {
+    position: sticky; top: 0; z-index: 40;
+    background: #18181b; color: #f4f4f5;
+    padding: 10px 20px; display: flex; flex-wrap: wrap; gap: 12px;
+    align-items: center; justify-content: space-between;
+    border-bottom: 1px solid #2e2e33; font-size: 13px;
+  }
+  .toolbar.hidden { display: none; }
+  .toolbar .title { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .05em; }
+  .grp { display: inline-flex; background: #27272a; border-radius: 6px; padding: 3px; gap: 3px; }
+  .btn {
+    border: 0; background: transparent; color: #a1a1aa; padding: 5px 10px;
+    border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 500;
+  }
+  .btn.active { background: #f4f1ea; color: #18181b; }
+
+  .shell { margin: 20px auto 56px; padding: 0 16px; max-width: 1280px; transition: max-width .2s; }
+  .shell.vp-1024 { max-width: 1024px; }
+  .shell.vp-768 { max-width: 768px; }
+  .shell.vp-390 { max-width: 390px; padding: 0 8px; overflow-x: hidden; }
+
+  .gh-frame {
+    background: var(--gh-bg); border: 1px solid var(--gh-border);
+    border-radius: 8px; overflow: hidden;
+  }
+  .gh-topbar {
+    background: var(--gh-canvas); border-bottom: 1px solid var(--gh-border);
+    padding: 10px 20px; font-size: 13px; color: var(--gh-muted);
+    display: flex; justify-content: space-between;
+  }
+  .gh-layout {
+    display: grid; grid-template-columns: 268px minmax(0, 1fr);
+    gap: 28px; padding: 24px 28px 36px;
+  }
+  .shell.vp-768 .gh-layout, .shell.vp-390 .gh-layout {
+    grid-template-columns: 1fr; padding: 14px; gap: 18px;
+  }
+  .avatar {
+    width: 224px; height: 224px; border-radius: 50%;
+    border: 1px solid var(--gh-border); overflow: hidden;
+    margin-bottom: 12px; background: #161614;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .shell.vp-768 .avatar, .shell.vp-390 .avatar { width: 68px; height: 68px; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .gh-name { font-size: 22px; font-weight: 600; margin: 0; }
+  .gh-handle { font-size: 16px; color: var(--gh-muted); margin: 0 0 12px; font-weight: 300; }
+  .gh-bio { font-size: 14px; line-height: 1.45; margin: 0 0 14px; }
+  .gh-meta { list-style: none; padding: 0; margin: 0; font-size: 13px; color: var(--gh-muted); display: flex; flex-direction: column; gap: 5px; }
+
+  .readme-card {
+    border: 1px solid var(--gh-border); border-radius: 6px; padding: 24px 28px;
+  }
+  .shell.vp-390 .readme-card { padding: 14px; }
+  .crumb { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--gh-muted); margin-bottom: 16px; }
+
+  .md { font-size: 14.5px; line-height: 1.6; }
+  .md img { max-width: 100%; height: auto; display: block; }
+  .md h2 {
+    font-size: 1.25em; font-weight: 600; padding-bottom: 6px;
+    border-bottom: 1px solid var(--gh-border); margin: 26px 0 14px;
+  }
+  .md hr { border: 0; border-top: 1px solid var(--gh-border); margin: 22px 0; }
+  .md a { color: var(--gh-link); text-decoration: none; }
+  .md a:hover { text-decoration: underline; }
+  .md code {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 84%; padding: .15em .4em; border-radius: 4px; background: var(--gh-code-bg);
+  }
+  .md blockquote {
+    margin: 12px 0 16px; padding: 4px 14px; color: var(--gh-muted);
+    border-left: 3px solid var(--gh-quote-border);
+  }
+  .md table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  .md td, .md th {
+    border: 1px solid var(--gh-border); padding: 12px; vertical-align: top; text-align: left;
+  }
+  .shell.vp-390 .md table.projects-table,
+  .shell.vp-390 .md table.projects-table tbody,
+  .shell.vp-390 .md table.projects-table tr,
+  .shell.vp-390 .md table.projects-table td {
+    display: block; width: 100% !important;
+  }
+  .shell.vp-390 .md table.archive-table { font-size: 12.5px; }
+  .shell.vp-390 .md table.archive-table td,
+  .shell.vp-390 .md table.archive-table th { padding: 8px 6px; }
+  .md ul { padding-left: 20px; }
+  .md li { margin: 5px 0; }
+</style>
+</head>
+<body data-theme="light">
+
+<div class="toolbar" id="toolbar">
+  <div class="title">FINAL PROFILE PREVIEW // THE MONOGRAPH × WORKBENCH × FIELD NOTEBOOK</div>
+  <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <div class="grp" id="vp-grp">
+      <button class="btn active" data-vp="1440">1440px</button>
+      <button class="btn" data-vp="1024">1024px</button>
+      <button class="btn" data-vp="768">768px</button>
+      <button class="btn" data-vp="390">390px</button>
+    </div>
+    <div class="grp" id="theme-grp">
+      <button class="btn active" data-t="light">GitHub Light</button>
+      <button class="btn" data-t="dark">GitHub Dark</button>
+    </div>
+  </div>
+</div>
+
+<div class="shell" id="shell">
+  <div class="gh-frame">
+    <div class="gh-topbar">
+      <div><strong>github.com / priyanshu-mishra</strong> · Overview · Repositories (20)</div>
+      <div>Preview of <code>README.md</code></div>
+    </div>
+
+    <div class="gh-layout">
+      <aside>
+        <div class="avatar">
+          <img class="timg" data-light="../assets/identity/monogram-light.svg" data-dark="../assets/identity/monogram-dark.svg" src="../assets/identity/monogram-light.svg" alt="PM monogram"/>
+        </div>
+        <h1 class="gh-name">Priyanshu Mishra</h1>
+        <p class="gh-handle">priyanshu-mishra</p>
+        <p class="gh-bio">Engineer by training, builder by nature. Exploring software, AI, financial markets, mathematics, and design.</p>
+        <ul class="gh-meta">
+          <li>Frankfurt School · NYU</li>
+          <li>Frankfurt am Main, Germany</li>
+          <li>https://priyanshumishra.com</li>
+          <li>linkedin.com/in/priyanshu-mishra-</li>
+        </ul>
+      </aside>
+
+      <main>
+        <div class="readme-card">
+          <div class="crumb">priyanshu-mishra / README.md</div>
+          <article class="md">
+            <img class="timg" data-light="../assets/identity/hero-light.svg" data-dark="../assets/identity/hero-dark.svg" src="../assets/identity/hero-light.svg" alt="Hero"/>
+
+            <p style="margin-top:16px;">Hey, I'm <strong>Priyanshu</strong>.</p>
+            <p>I like understanding how systems work, exploring unfamiliar questions, and building tangible things with what I learn. Most of my time goes into software engineering, AI systems, financial markets, applied mathematics, and design—usually where two of those meet.</p>
+            <p>Currently studying Financial Technology (Risk Management) at Frankfurt School, after finishing my engineering degree at NYU.</p>
+
+            <h2>Selected Work</h2>
+            <table class="projects-table">
+              <tr>
+                <td width="50%">
+                  <a href="https://github.com/priyanshu-mishra/agentic-credit-platform"><img class="timg" data-light="../assets/projects/agentic-credit-platform-light.svg" data-dark="../assets/projects/agentic-credit-platform-dark.svg" src="../assets/projects/agentic-credit-platform-light.svg" alt="Agentic Credit Platform"/></a>
+                  <p><strong>01 · <a href="https://github.com/priyanshu-mishra/agentic-credit-platform">Agentic Credit Platform</a></strong><br><em>Can multi-agent AI write institutional credit research without inventing a single number?</em></p>
+                  <p>Separates parallel LangGraph reasoning from deterministic Python <code>Decimal</code> arithmetic over real SEC EDGAR / ESEF XBRL filings (<code>UPS</code>, <code>VOD</code>, <code>CMCSA</code>), guarded by a 9-check verifier and an exact-revision SHA-256 human approval gate. Experimental workbench—synthetic portfolio/RAG sandboxes and placeholder benchmarks are explicitly labelled throughout.</p>
+                  <p><code>LangGraph</code> <code>FastAPI</code> <code>Python Decimal</code> <code>Next.js</code><br><a href="https://github.com/priyanshu-mishra/agentic-credit-platform">Repository</a> · <a href="https://priyanshu-mishra.github.io/agentic-credit-platform/">Live Interactive Site</a></p>
+                </td>
+                <td width="50%">
+                  <a href="https://github.com/priyanshu-mishra/aegis"><img class="timg" data-light="../assets/projects/aegis-light.svg" data-dark="../assets/projects/aegis-dark.svg" src="../assets/projects/aegis-light.svg" alt="Aegis"/></a>
+                  <p><strong>02 · <a href="https://github.com/priyanshu-mishra/aegis">Aegis</a></strong><br><em>How do you keep a portfolio risk model honest when the market regime breaks?</em></p>
+                  <p>An empirical quantitative research study wrapping volatility, VaR, and Expected Shortfall forecasts in Adaptive Conformal Inference. Audited walk-forward across 1,712 unseen trading days (2020–2026): 95.0% empirical coverage and a 0.93% 99% VaR breach rate vs. 1.93% for RiskMetrics, reporting null results up front too.</p>
+                  <p><code>Python</code> <code>Conformal Prediction</code> <code>Basel Backtests</code> <code>Nightly CI</code><br><a href="https://github.com/priyanshu-mishra/aegis">Repository</a> · <a href="https://priyanshu-mishra.github.io/aegis/">Guided Study</a></p>
+                </td>
+              </tr>
+              <tr>
+                <td width="50%">
+                  <a href="https://github.com/priyanshu-mishra/Apex-Arena"><img class="timg" data-light="../assets/projects/apex-arena-light.svg" data-dark="../assets/projects/apex-arena-dark.svg" src="../assets/projects/apex-arena-light.svg" alt="Apex Arena"/></a>
+                  <p><strong>03 · <a href="https://github.com/priyanshu-mishra/Apex-Arena">Apex Arena</a></strong><br><em>What happens when you test AI trading agents against a market that actually fights back?</em></p>
+                  <p>A deterministic Rust fixed-point L3 order book, embedded <code>revm</code> AMM pool, and Markov-Hawkes chaos engine with a 1-second virtual-time barrier so slow LLMs never peek into the future. Includes a Python/MCP agent SDK, Next.js/WebGL workstation, and 5/5 identical SHA-256 replay proof.</p>
+                  <p><code>Rust</code> <code>revm</code> <code>PyO3 / MCP</code> <code>Next.js</code> <code>WASM</code><br><a href="https://github.com/priyanshu-mishra/Apex-Arena">Repository</a> · <a href="https://priyanshu-mishra.github.io/Apex-Arena/">Live Arena</a></p>
+                </td>
+                <td width="50%">
+                  <a href="https://github.com/priyanshu-mishra/better-with-less-demo"><img class="timg" data-light="../assets/projects/better-with-less-light.svg" data-dark="../assets/projects/better-with-less-dark.svg" src="../assets/projects/better-with-less-light.svg" alt="Better with Less Studio"/></a>
+                  <p><strong>04 · <a href="https://github.com/priyanshu-mishra/better-with-less-demo">Better with Less Studio</a></strong><br><em>Can a 1.7M-parameter specialist read messy bank receipts as well as a model 290× larger?</em></p>
+                  <p>A collaborative PyTorch replication and 17-scene interactive web programme comparing small custom Transformers (1.5M–1.7M params) against Qwen2.5-0.5B + LoRA on a synthetic 5,000-merchant benchmark, with provenance tags separating replicated results from the original paper.</p>
+                  <p><code>PyTorch</code> <code>NLP</code> <code>Transformers</code> <code>TypeScript</code><br><a href="https://github.com/priyanshu-mishra/better-with-less-demo">Repository</a> · <a href="https://priyanshu-mishra.github.io/better-with-less-demo/">Interactive Programme</a></p>
+                </td>
+              </tr>
+              <tr>
+                <td width="50%">
+                  <a href="https://github.com/priyanshu-mishra/Kodu"><img class="timg" data-light="../assets/projects/kodu-light.svg" data-dark="../assets/projects/kodu-dark.svg" src="../assets/projects/kodu-light.svg" alt="Kodu"/></a>
+                  <p><strong>05 · <a href="https://github.com/priyanshu-mishra/Kodu">Kodu</a></strong><br><em>What does a single P2P payment interface look like across EUR ledgers, banks, and blockchains?</em></p>
+                  <p>A hybrid peer-to-peer payment application uniting atomic PostgreSQL double-entry EUR bookkeeping, linked IBAN/routing bank rails, email-OTP embedded wallets, and multi-chain settlement (Base, Ethereum, Polygon) behind one consumer interface.</p>
+                  <p><code>TypeScript</code> <code>PostgreSQL</code> <code>Supabase</code> <code>Thirdweb</code><br><a href="https://github.com/priyanshu-mishra/Kodu">Repository</a></p>
+                </td>
+                <td width="50%">
+                  <a href="https://github.com/priyanshu-mishra/auction-platform"><img class="timg" data-light="../assets/projects/auction-platform-light.svg" data-dark="../assets/projects/auction-platform-dark.svg" src="../assets/projects/auction-platform-light.svg" alt="Auction Platform"/></a>
+                  <p><strong>06 · <a href="https://github.com/priyanshu-mishra/auction-platform">Auction Platform</a></strong><br><em>How do bidding incentives shift when you run mechanism design live in a room?</em></p>
+                  <p>A full-stack real-time simulator implementing First-Price Sealed-Bid, Second-Price (Vickrey), English (with anti-sniping), and Dutch auctions using WebSockets, transactional bidding, <code>Decimal.js</code> arithmetic, and a classroom simulation mode.</p>
+                  <p><code>Next.js 16</code> <code>Socket.IO</code> <code>Prisma</code> <code>Mechanism Design</code><br><a href="https://github.com/priyanshu-mishra/auction-platform">Repository</a></p>
+                </td>
+              </tr>
+            </table>
+
+            <h2>How the Threads Connect</h2>
+            <img class="timg" data-light="../assets/illustrations/systems-map-light.svg" data-dark="../assets/illustrations/systems-map-dark.svg" src="../assets/illustrations/systems-map-light.svg" alt="Workshop Systems Map"/>
+
+            <h2>Other Explorations &amp; Archive</h2>
+            <table class="archive-table">
+              <thead><tr><th>Index</th><th>Project</th><th>What it explores</th><th>Stack</th></tr></thead>
+              <tbody>
+                <tr><td><code>07</code></td><td><strong><a href="https://github.com/priyanshu-mishra/Ad-Recommendation-System">Ad Recommendation System</a></strong></td><td>Two-Tower neural retrieval embeddings and FastAPI real-time inference.</td><td><code>Python</code> <code>TensorFlow</code></td></tr>
+                <tr><td><code>08</code></td><td><strong><a href="https://github.com/priyanshu-mishra/Design-Innovation-NYUAD">Design Innovation (NYUAD)</a></strong></td><td>Custom PCB schematics, 3D CAD enclosures, and embedded C++ firmware.</td><td><code>C++</code> <code>PCB</code> <code>CAD</code></td></tr>
+                <tr><td><code>09</code></td><td><strong><a href="https://github.com/priyanshu-mishra/Veritas">Veritas</a></strong></td><td>Chrome extension comparing news framing across sources (Mozilla Open Lab 2020).</td><td><code>JS</code> <code>Chrome Ext</code></td></tr>
+                <tr><td><code>10</code></td><td><strong><a href="https://github.com/priyanshu-mishra/Capstone-2023">Capstone 2023</a></strong></td><td>Engineering capstone design doc on RLHF autonomous robot navigation (ROS2 / TD3).</td><td><code>Design Doc</code></td></tr>
+                <tr><td><code>11</code></td><td><strong><a href="https://github.com/priyanshu-mishra/priyanshumishra.com">priyanshumishra.com</a></strong></td><td>Personal website source—moving toward long-form notes, photography, and creative work.</td><td><code>Next.js</code></td></tr>
+                <tr><td><code>12</code></td><td><strong><a href="https://github.com/priyanshu-mishra/Colour_to_BW">Colour to BW</a></strong></td><td>Small 2020 Python/Pillow lossless grayscale utility—kept as an early marker.</td><td><code>Python</code></td></tr>
+              </tbody>
+            </table>
+
+            <h2>Currently Exploring &amp; Things I Find Interesting</h2>
+            <blockquote><strong>Notebook — Dec 2026:</strong> Verifiable multi-agent workflows (where deterministic kernels constrain LLM reasoning), uncertainty quantification under distribution shift, and small specialist models vs. general-purpose LLMs.</blockquote>
+            <ul>
+              <li><strong>AI systems &amp; evaluation</strong> — agent orchestration, tool-use verification, retrieval, and honest benchmarks.</li>
+              <li><strong>Markets, risk &amp; economics</strong> — microstructure, conformal prediction, tail risk, and mechanism design.</li>
+              <li><strong>Applied mathematics &amp; complex systems</strong> — stochastic processes, simulation, and statistical calibration.</li>
+              <li><strong>Software architecture &amp; design</strong> — deterministic engines, clean interfaces, and visual explanations that make hard systems legible.</li>
+            </ul>
+
+            <h2>A Little About Me · Away from the Keyboard</h2>
+            <ul>
+              <li><strong>Background:</strong> MSc Financial Technology (Risk Management) at Frankfurt School (<code>2025–2027</code>, expected) · BSc General (Computer) Engineering at NYU (<code>2019–2024</code>). Based in Frankfurt am Main, Germany.</li>
+              <li><strong>Offline:</strong> Photography, composing and producing music, Brazilian Jiu-Jitsu, and public speaking.</li>
+            </ul>
+
+            <h2>Elsewhere</h2>
+            <p><a href="https://priyanshumishra.com">priyanshumishra.com</a> · <a href="https://www.linkedin.com/in/priyanshu-mishra-/">LinkedIn</a> · <a href="https://x.com/PriyanshuM_">X (@PriyanshuM_)</a></p>
+          </article>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<script>
+  function applyTheme(t) {
+    document.body.setAttribute("data-theme", t);
+    document.querySelectorAll(".timg").forEach(img => img.src = img.dataset[t]);
+    document.querySelectorAll("#theme-grp .btn").forEach(b => b.classList.toggle("active", b.dataset.t === t));
+  }
+  function applyVp(vp) {
+    const shell = document.getElementById("shell");
+    shell.className = "shell" + (vp === "1440" ? "" : " vp-" + vp);
+    document.querySelectorAll("#vp-grp .btn").forEach(b => b.classList.toggle("active", b.dataset.vp === vp));
+  }
+  document.querySelectorAll("#theme-grp .btn").forEach(b => b.addEventListener("click", () => applyTheme(b.dataset.t)));
+  document.querySelectorAll("#vp-grp .btn").forEach(b => b.addEventListener("click", () => applyVp(b.dataset.vp)));
+
+  const params = new URLSearchParams(location.search);
+  if (params.get("theme")) applyTheme(params.get("theme"));
+  if (params.get("vp")) applyVp(params.get("vp"));
+  if (params.get("clean") === "1") document.getElementById("toolbar").classList.add("hidden");
+</script>
+</body>
+</html>
