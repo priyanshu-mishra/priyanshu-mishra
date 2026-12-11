@@ -2,13 +2,17 @@
 """Reproducible visual asset generator for Priyanshu Mishra's GitHub Workshop.
 
 Creative direction: The Monograph (Direction A) + Field Notebook voice (Direction C)
-+ Workbench technical precision (Direction B).
++ Workbench technical precision (Direction B) + refined mathematical SVG motion.
 
-Generates paired light/dark SVG assets across:
-- assets/identity/     (monogram, hero)
-- assets/projects/     (6 flagship project covers)
-- assets/illustrations/ (workshop systems map)
-- assets/previews/     (1280x640 Open Graph social preview)
+Generates paired light/dark animated SVG assets across:
+- assets/identity/     (monogram, animated hero)
+- assets/projects/     (6 animated flagship project covers)
+- assets/illustrations/ (animated workshop systems map)
+- assets/previews/     (1280x640 static Open Graph social preview)
+
+All animations use native SVG SMIL (<animate>, <animateMotion>) and lightweight
+CSS @keyframes that render natively inside GitHub <img> tags with zero JS and
+respect prefers-reduced-motion.
 """
 
 import math
@@ -66,12 +70,21 @@ FONT_SERIF = "'Instrument Serif', Georgia, 'Times New Roman', serif"
 FONT_SANS = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 FONT_MONO = "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
 
+MOTION_STYLE = """  <style>
+    @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+    @keyframes ringPulse { 0% { opacity: 0.55; r: 3.5; } 100% { opacity: 0; r: 16; } }
+    .live-dot { animation: pulse 3.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>"""
+
 
 # ---------------------------------------------------------------------------
 # Mathematical Geometry Helpers
 # ---------------------------------------------------------------------------
 
-def lissajous_path(cx, cy, rx, ry, a, b, delta, steps=420):
+def lissajous_path(cx, cy, rx, ry, a, b, delta, steps=360):
     pts = []
     for i in range(steps + 1):
         t = (2 * math.pi * i) / steps
@@ -102,7 +115,7 @@ def corner_crosshairs(w, h, pad, color, arm=5):
 
 
 # ---------------------------------------------------------------------------
-# 1. Identity: Monogram & Hero
+# 1. Identity: Monogram & Animated Hero
 # ---------------------------------------------------------------------------
 
 def build_monogram(theme):
@@ -121,23 +134,24 @@ def build_hero(theme):
     t = TOKENS[theme]
     dots = micro_dot_grid(544, 62, 844, 238, 20, t["subtle"], radius=0.8, opacity=0.45)
 
-    curves = []
-    for idx, (delta, col, op, sw) in enumerate([
-        (0.00, t["terracotta"], 0.85, 1.4),
-        (0.22, t["cobalt"], 0.58, 1.1),
-        (0.44, t["forest"], 0.44, 0.95),
-        (0.66, t["muted"], 0.28, 0.75),
-    ]):
-        d = lissajous_path(694, 150, 134 - idx * 7, 84 - idx * 4.5, 3, 4, delta)
-        curves.append(f'  <path d="{d}" fill="none" stroke="{col}" stroke-width="{sw}" opacity="{op}"/>')
+    d_primary = lissajous_path(694, 150, 134, 84, 3, 4, 0.00, steps=200)
+    d_secondary = lissajous_path(694, 150, 127, 79.5, 3, 4, 0.22, steps=200)
+    d_tertiary = lissajous_path(694, 150, 120, 75, 3, 4, 0.44, steps=180)
+    d_quaternary = lissajous_path(694, 150, 113, 70.5, 3, 4, 0.66, steps=180)
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 896 300" width="896" height="300" role="img" aria-label="Priyanshu Mishra — Engineer by training, builder by nature. Editorial workshop header with parametric Lissajous harmonic study.">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 896 300" width="896" height="300" role="img" aria-label="Priyanshu Mishra — Engineer by training, builder by nature. Editorial workshop header with animated parametric Lissajous harmonic study.">
+{MOTION_STYLE}
+  <defs>
+    <path id="liss-1-{theme}" d="{d_primary}"/>
+    <path id="liss-2-{theme}" d="{d_secondary}"/>
+  </defs>
+
   <rect width="896" height="300" rx="10" fill="{t['bg']}" stroke="{t['rule']}" stroke-width="1"/>
   {corner_crosshairs(896, 300, 16, t['subtle'], arm=4)}
 
   <!-- Top editorial + technical telemetry bar -->
   <line x1="40" y1="46" x2="856" y2="46" stroke="{t['rule']}" stroke-width="1"/>
-  <circle cx="46" cy="31" r="3" fill="{t['forest']}"/>
+  <circle cx="46" cy="31" r="3" fill="{t['forest']}" class="live-dot"/>
   <text x="58" y="34.5" font-family="{FONT_MONO}" font-size="10" letter-spacing="1.4" fill="{t['muted']}">FRANKFURT AM MAIN · 50.11° N, 8.68° E</text>
   <text x="856" y="34.5" text-anchor="end" font-family="{FONT_MONO}" font-size="10" letter-spacing="1.2" fill="{t['muted']}">INDEX 01 // WORKSHOP · REV 2026.12</text>
 
@@ -153,8 +167,31 @@ def build_hero(theme):
     <line x1="538" y1="150" x2="848" y2="150" stroke-dasharray="2,4"/>
     <circle cx="694" cy="150" r="84" fill="none" stroke-dasharray="2,5"/>
   </g>
-{chr(10).join(curves)}
+
+  <!-- Parametric Lissajous harmonic layers -->
+  <path d="{d_quaternary}" fill="none" stroke="{t['muted']}" stroke-width="0.75" opacity="0.28"/>
+  <path d="{d_tertiary}" fill="none" stroke="{t['forest']}" stroke-width="0.95" opacity="0.45"/>
+  <use href="#liss-2-{theme}" fill="none" stroke="{t['cobalt']}" stroke-width="1.1" opacity="0.58"/>
+  <use href="#liss-1-{theme}" fill="none" stroke="{t['terracotta']}" stroke-width="1.4" opacity="0.85"/>
+
+  <!-- Subtle origin resonance ring -->
   <circle cx="694" cy="150" r="3.2" fill="{t['terracotta']}"/>
+  <circle cx="694" cy="150" r="4" fill="none" stroke="{t['terracotta']}" stroke-width="0.9" opacity="0.5">
+    <animate attributeName="r" values="3.5;18;3.5" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.55;0;0.55" dur="6s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Animated phase tracers orbiting the Lissajous curves -->
+  <circle r="5.5" fill="{t['terracotta']}" opacity="0.22">
+    <animateMotion dur="15s" repeatCount="indefinite"><mpath href="#liss-1-{theme}"/></animateMotion>
+  </circle>
+  <circle r="2.8" fill="{t['terracotta']}">
+    <animateMotion dur="15s" repeatCount="indefinite"><mpath href="#liss-1-{theme}"/></animateMotion>
+  </circle>
+  <circle r="2.2" fill="{t['cobalt']}" opacity="0.9">
+    <animateMotion dur="19s" repeatCount="indefinite"><mpath href="#liss-2-{theme}"/></animateMotion>
+  </circle>
+
   <text x="538" y="250" font-family="{FONT_MONO}" font-size="9" fill="{t['muted']}">FIG. 01 — HARMONIC PHASE SURFACE (a=3, b=4, δ∈[0, 0.66])</text>
 
   <!-- Left editorial typography -->
@@ -182,13 +219,14 @@ def build_hero(theme):
 
 
 # ---------------------------------------------------------------------------
-# 2. Project Plates (6 Flagship Projects, Paired Light/Dark)
+# 2. Animated Project Plates (6 Flagship Projects, Paired Light/Dark)
 # ---------------------------------------------------------------------------
 
 def wrap_plate(theme, num, category, title, footer, accent, inner_art):
     t = TOKENS[theme]
     dots = micro_dot_grid(26, 46, 406, 134, 24, t["subtle"], radius=0.65, opacity=0.32)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 172" width="432" height="172" role="img" aria-label="{escape(title)} — {escape(category)} conceptual diagram">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 172" width="432" height="172" role="img" aria-label="{escape(title)} — {escape(category)} animated conceptual schematic">
+{MOTION_STYLE}
   <rect width="432" height="172" rx="8" fill="{t['bg']}" stroke="{t['rule']}" stroke-width="1"/>
   {corner_crosshairs(432, 172, 10, t['subtle'], arm=3)}
 
@@ -215,10 +253,13 @@ def wrap_plate(theme, num, category, title, footer, accent, inner_art):
 def build_projects(theme):
     t = TOKENS[theme]
 
-    # 01: Agentic Credit Platform (Parallel LangGraph + Decimal Kernel + 9-Check Verifier + SHA-256 Gate)
+    # 01: Agentic Credit Platform — animated data pulses across parallel LangGraph lanes -> 9-CHK -> SHA gate
     a1 = t["terracotta"]
+    p_top = "M 74,88 C 110,88 114,56 150,56 L 196,56 C 232,56 236,88 268,88 L 368,88"
+    p_mid = "M 74,88 L 368,88"
+    p_bot = "M 74,88 C 110,88 114,120 150,120 L 196,120 C 232,120 236,88 268,88 L 368,88"
     art_credit = f'''
-  <g stroke="{t['muted']}" stroke-width="1.1" fill="none" opacity="0.72">
+  <g stroke="{t['muted']}" stroke-width="1.1" fill="none" opacity="0.65">
     <path d="M 74,88 C 110,88 114,56 150,56"/>
     <path d="M 74,88 L 150,88"/>
     <path d="M 74,88 C 110,88 114,120 150,120"/>
@@ -227,6 +268,17 @@ def build_projects(theme):
     <path d="M 196,120 C 232,120 236,88 268,88"/>
     <path d="M 316,88 L 366,88" stroke="{a1}" stroke-width="1.5"/>
   </g>
+  <!-- Animated verification packets -->
+  <circle r="2.6" fill="{a1}">
+    <animateMotion dur="4.2s" begin="0s" repeatCount="indefinite" path="{p_top}"/>
+  </circle>
+  <circle r="2.6" fill="{a1}">
+    <animateMotion dur="4.2s" begin="0.35s" repeatCount="indefinite" path="{p_mid}"/>
+  </circle>
+  <circle r="2.6" fill="{a1}">
+    <animateMotion dur="4.2s" begin="0.7s" repeatCount="indefinite" path="{p_bot}"/>
+  </circle>
+
   <rect x="30" y="75" width="44" height="26" rx="4" fill="{t['surface']}" stroke="{t['ink']}" stroke-width="1.1"/>
   <text x="52" y="91" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.5" fill="{t['ink']}">EDGAR</text>
   <rect x="150" y="45" width="46" height="22" rx="4" fill="{t['bg']}" stroke="{a1}" stroke-width="1.2"/>
@@ -237,14 +289,16 @@ def build_projects(theme):
   <text x="173" y="123" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" fill="{a1}">CMCSA</text>
   <rect x="268" y="74" width="48" height="28" rx="4" fill="{t['surface']}" stroke="{t['ink']}" stroke-width="1.1"/>
   <text x="292" y="91" text-anchor="middle" font-family="{FONT_MONO}" font-size="8" fill="{t['ink']}">9-CHK</text>
-  <circle cx="382" cy="88" r="14" fill="{a1}" opacity="0.16" stroke="{a1}" stroke-width="1.3"/>
+  <circle cx="382" cy="88" r="14" fill="{a1}" opacity="0.16" stroke="{a1}" stroke-width="1.3">
+    <animate attributeName="opacity" values="0.14;0.34;0.14" dur="4.2s" repeatCount="indefinite"/>
+  </circle>
   <text x="382" y="91" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.8" fill="{a1}" font-weight="600">SHA</text>'''
     (PROJECTS / f"agentic-credit-platform-{theme}.svg").write_text(
         wrap_plate(theme, "01", "Intelligent Systems", "Agentic Credit Platform",
                    "LANGGRAPH · PYTHON DECIMAL · 9-CHECK VERIFIER · 364 PYTEST", a1, art_credit)
     )
 
-    # 02: Aegis (Adaptive Conformal Uncertainty Bands + Regime Shift)
+    # 02: Aegis — animated walk-forward cursor gliding along conformal forecast path
     a2 = t["forest"]
     pts_u, pts_l, pts_m = [], [], []
     for i in range(44):
@@ -256,6 +310,7 @@ def build_projects(theme):
         pts_l.append(f"{x:.1f},{y_m + band:.1f}")
         pts_m.append(f"{x:.1f},{y_m:.1f}")
     poly = " ".join(pts_u + list(reversed(pts_l)))
+    mid_path = "M " + " L ".join(pts_m)
     art_aegis = f'''
   <polygon points="{poly}" fill="{a2}" opacity="0.18"/>
   <polyline points="{' '.join(pts_u)}" fill="none" stroke="{a2}" stroke-width="1.1" stroke-dasharray="3,2"/>
@@ -264,22 +319,45 @@ def build_projects(theme):
   <line x1="193" y1="42" x2="193" y2="136" stroke="{a2}" stroke-width="0.9" stroke-dasharray="2,3"/>
   <text x="199" y="53" font-family="{FONT_MONO}" font-size="8.2" fill="{a2}">2020 REGIME SHIFT · ACI ADAPTS</text>
   <rect x="30" y="44" width="76" height="16" rx="3" fill="{t['surface']}" stroke="{t['rule']}" stroke-width="0.8"/>
-  <text x="68" y="55" text-anchor="middle" font-family="{FONT_MONO}" font-size="8" fill="{t['ink']}">95.0% COV</text>'''
+  <text x="68" y="55" text-anchor="middle" font-family="{FONT_MONO}" font-size="8" fill="{t['ink']}">95.0% COV</text>
+
+  <!-- Animated walk-forward tracking point -->
+  <circle r="6" fill="{a2}" opacity="0.22">
+    <animateMotion dur="8.5s" repeatCount="indefinite" path="{mid_path}"/>
+  </circle>
+  <circle r="2.8" fill="{a2}">
+    <animateMotion dur="8.5s" repeatCount="indefinite" path="{mid_path}"/>
+  </circle>'''
     (PROJECTS / f"aegis-{theme}.svg").write_text(
         wrap_plate(theme, "02", "Markets & Mathematics", "Aegis",
                    "CONFORMAL PREDICTION · 1,712 OOS DAYS · 0.93% 99% VAR BREACH", a2, art_aegis)
     )
 
-    # 03: Apex Arena (L3 Order Book Depth + AMM Curve + 1s Barrier)
+    # 03: Apex Arena — animated L3 order-book liquidity breathing + 1s sync barrier pulse
     a3 = t["cobalt"]
     bars = []
     for i in range(9):
         bh = 14 + i * 7.2
+        bh_hi = min(84, bh + (6 if i % 2 == 0 else 4))
+        bh_lo = max(10, bh - 4)
+        dur = 3.2 + (i % 4) * 0.7
         x_bid = 196 - i * 17
         x_ask = 224 + i * 17
-        bars.append(f'<rect x="{x_bid}" y="{130 - bh:.1f}" width="12" height="{bh:.1f}" rx="1.5" fill="{a3}" opacity="{0.22 + i * 0.065:.2f}"/>')
-        bars.append(f'<rect x="{x_ask}" y="{130 - bh * 0.82:.1f}" width="12" height="{bh * 0.82:.1f}" rx="1.5" fill="{t["terracotta"]}" opacity="{0.18 + i * 0.055:.2f}"/>')
-    # AMM hyperbola curve overlay
+        bars.append(
+            f'<rect x="{x_bid}" y="{130 - bh:.1f}" width="12" height="{bh:.1f}" rx="1.5" fill="{a3}" opacity="{0.24 + i * 0.065:.2f}">'
+            f'<animate attributeName="height" values="{bh:.1f};{bh_hi:.1f};{bh_lo:.1f};{bh:.1f}" dur="{dur:.1f}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="y" values="{130-bh:.1f};{130-bh_hi:.1f};{130-bh_lo:.1f};{130-bh:.1f}" dur="{dur:.1f}s" repeatCount="indefinite"/>'
+            f'</rect>'
+        )
+        bh_a = bh * 0.82
+        bh_a_hi = min(76, bh_a + 5)
+        bh_a_lo = max(9, bh_a - 4)
+        bars.append(
+            f'<rect x="{x_ask}" y="{130 - bh_a:.1f}" width="12" height="{bh_a:.1f}" rx="1.5" fill="{t["terracotta"]}" opacity="{0.20 + i * 0.055:.2f}">'
+            f'<animate attributeName="height" values="{bh_a:.1f};{bh_a_lo:.1f};{bh_a_hi:.1f};{bh_a:.1f}" dur="{dur+0.4:.1f}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="y" values="{130-bh_a:.1f};{130-bh_a_lo:.1f};{130-bh_a_hi:.1f};{130-bh_a:.1f}" dur="{dur+0.4:.1f}s" repeatCount="indefinite"/>'
+            f'</rect>'
+        )
     amm_pts = []
     for i in range(28):
         x = 60 + i * 11.5
@@ -287,46 +365,73 @@ def build_projects(theme):
         amm_pts.append(f"{x:.1f},{y:.1f}")
     art_apex = f'''
   <line x1="30" y1="130" x2="402" y2="130" stroke="{t['rule']}" stroke-width="1"/>
-  <line x1="216" y1="42" x2="216" y2="134" stroke="{a3}" stroke-width="1" stroke-dasharray="2,3"/>
+  <line x1="216" y1="42" x2="216" y2="134" stroke="{a3}" stroke-width="1.1" stroke-dasharray="2,3">
+    <animate attributeName="opacity" values="0.45;1;0.45" dur="2s" repeatCount="indefinite"/>
+  </line>
   {''.join(bars)}
   <polyline points="{' '.join(amm_pts)}" fill="none" stroke="{t['ink']}" stroke-width="1.2" opacity="0.65" stroke-dasharray="4,2"/>
-  <text x="222" y="53" font-family="{FONT_MONO}" font-size="8.2" fill="{a3}">1s BARRIER · x·y=k</text>'''
+  <circle cx="216" cy="46" r="2.6" fill="{a3}">
+    <animate attributeName="cy" values="46;126;46" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <text x="223" y="53" font-family="{FONT_MONO}" font-size="8.2" fill="{a3}">1s BARRIER · x·y=k</text>'''
     (PROJECTS / f"apex-arena-{theme}.svg").write_text(
         wrap_plate(theme, "03", "Simulation & Systems", "Apex Arena",
                    "RUST L3 CLOB · REVM AMM · HAWKES CHAOS · 5/5 SHA-256 PROOF", a3, art_apex)
     )
 
-    # 04: Better with Less Studio (1.72M Specialist vs 494M Qwen + Provenance)
+    # 04: Better with Less Studio — animated latency/throughput contrast pulse
     a4 = t["ochre"]
     art_bwl = f'''
-  <rect x="38" y="56" width="118" height="66" rx="5" fill="{t['bg']}" stroke="{a4}" stroke-width="1.4"/>
-  <text x="97" y="84" text-anchor="middle" font-family="{FONT_MONO}" font-size="13" font-weight="600" fill="{t['ink']}">1.72M</text>
-  <text x="97" y="102" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" fill="{a4}">PYTORCH WRITER</text>
+  <rect x="38" y="54" width="118" height="68" rx="5" fill="{t['bg']}" stroke="{a4}" stroke-width="1.4"/>
+  <text x="97" y="83" text-anchor="middle" font-family="{FONT_MONO}" font-size="13" font-weight="600" fill="{t['ink']}">1.72M</text>
+  <text x="97" y="100" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" fill="{a4}">PYTORCH WRITER</text>
+  <!-- Fast inference bar inside specialist -->
+  <line x1="52" y1="112" x2="142" y2="112" stroke="{t['rule']}" stroke-width="2" stroke-linecap="round"/>
+  <circle cy="112" r="2.4" fill="{a4}">
+    <animate attributeName="cx" values="52;142;52" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
 
-  <line x1="162" y1="89" x2="262" y2="89" stroke="{a4}" stroke-width="1.3" stroke-dasharray="4,3"/>
-  <rect x="176" y="75" width="72" height="18" rx="3" fill="{t['surface']}" stroke="{t['rule']}" stroke-width="0.8"/>
-  <text x="212" y="87" text-anchor="middle" font-family="{FONT_MONO}" font-size="8" fill="{a4}">290× SMALLER</text>
+  <line x1="162" y1="88" x2="262" y2="88" stroke="{a4}" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <rect x="176" y="74" width="72" height="18" rx="3" fill="{t['surface']}" stroke="{t['rule']}" stroke-width="0.8"/>
+  <text x="212" y="86" text-anchor="middle" font-family="{FONT_MONO}" font-size="8" fill="{a4}">290× SMALLER</text>
 
-  <rect x="268" y="46" width="126" height="86" rx="5" fill="{t['surface']}" stroke="{t['muted']}" stroke-width="1.1"/>
-  <text x="331" y="84" text-anchor="middle" font-family="{FONT_MONO}" font-size="13" font-weight="600" fill="{t['muted']}">494M</text>
-  <text x="331" y="102" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" fill="{t['muted']}">QWEN2.5 + LORA</text>'''
+  <rect x="268" y="45" width="126" height="86" rx="5" fill="{t['surface']}" stroke="{t['muted']}" stroke-width="1.1"/>
+  <text x="331" y="83" text-anchor="middle" font-family="{FONT_MONO}" font-size="13" font-weight="600" fill="{t['muted']}">494M</text>
+  <text x="331" y="100" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" fill="{t['muted']}">QWEN2.5 + LORA</text>
+  <!-- Slower inference bar inside LLM -->
+  <line x1="286" y1="118" x2="376" y2="118" stroke="{t['rule']}" stroke-width="2" stroke-linecap="round"/>
+  <circle cy="118" r="2.4" fill="{t['muted']}">
+    <animate attributeName="cx" values="286;376;286" dur="5.8s" repeatCount="indefinite"/>
+  </circle>'''
     (PROJECTS / f"better-with-less-{theme}.svg").write_text(
         wrap_plate(theme, "04", "NLP & Small Models", "Better with Less Studio",
                    "PYTORCH REPLICATION · SYNTHETIC BENCHMARK · 17-SCENE DEMO", a4, art_bwl)
     )
 
-    # 05: Kodu (Double-Entry EUR Ledger + Multi-Rail Routing)
+    # 05: Kodu — animated settlement pulses across multi-rail router
     a5 = t["plum"]
+    r1 = "M 126,89 C 166,89 170,56 210,56"
+    r2 = "M 126,89 L 210,89"
+    r3 = "M 126,89 C 166,89 170,122 210,122"
     art_kodu = f'''
   <rect x="32" y="64" width="94" height="50" rx="5" fill="{t['surface']}" stroke="{t['ink']}" stroke-width="1.1"/>
   <text x="79" y="85" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" font-weight="600" fill="{t['ink']}">EUR LEDGER</text>
   <text x="79" y="100" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.8" fill="{t['muted']}">DEBIT / CREDIT</text>
 
-  <g stroke="{a5}" stroke-width="1.2" fill="none">
-    <path d="M 126,89 C 166,89 170,56 210,56"/>
-    <path d="M 126,89 L 210,89"/>
-    <path d="M 126,89 C 166,89 170,122 210,122"/>
+  <g stroke="{a5}" stroke-width="1.2" fill="none" opacity="0.7">
+    <path d="{r1}"/>
+    <path d="{r2}"/>
+    <path d="{r3}"/>
   </g>
+  <circle r="2.5" fill="{a5}">
+    <animateMotion dur="2.8s" begin="0s" repeatCount="indefinite" path="{r1}"/>
+  </circle>
+  <circle r="2.5" fill="{t['muted']}">
+    <animateMotion dur="2.8s" begin="0.9s" repeatCount="indefinite" path="{r2}"/>
+  </circle>
+  <circle r="2.5" fill="{a5}">
+    <animateMotion dur="2.8s" begin="1.8s" repeatCount="indefinite" path="{r3}"/>
+  </circle>
 
   <rect x="210" y="45" width="184" height="22" rx="4" fill="{t['bg']}" stroke="{a5}" stroke-width="1.1"/>
   <text x="302" y="59" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" fill="{t['ink']}">EUR_INTERNAL · INSTANT BOOK</text>
@@ -341,20 +446,33 @@ def build_projects(theme):
                    "POSTGRESQL DOUBLE-ENTRY · SUPABASE · THIRDWEB · REACT", a5, art_kodu)
     )
 
-    # 06: Auction Platform (4 Mechanism-Design Curves: FPA, SPA, English, Dutch)
+    # 06: Auction Platform — live ascending English & descending Dutch bid convergence
     a6 = t["teal"]
+    eng_p = "M 44,118 L 96,118 L 96,104 L 152,104 L 152,88 L 210,88 L 210,72 L 268,72 L 268,58 L 318,58"
+    dut_p = "M 44,54 L 352,120"
     art_auc = f'''
   <g stroke="{t['rule']}" stroke-width="0.9">
     <line x1="36" y1="126" x2="396" y2="126"/>
     <line x1="36" y1="48" x2="36" y2="126"/>
   </g>
-  <!-- English ascending staircase -->
-  <polyline points="44,118 96,118 96,104 152,104 152,88 210,88 210,72 268,72 268,58 318,58" fill="none" stroke="{a6}" stroke-width="1.5"/>
-  <!-- Dutch descending line -->
-  <line x1="44" y1="54" x2="352" y2="120" stroke="{t['terracotta']}" stroke-width="1.3" stroke-dasharray="4,3"/>
-  <!-- Clearing intersection marker -->
-  <circle cx="210" cy="89" r="4.5" fill="{a6}"/>
-  <text x="220" y="92" font-family="{FONT_MONO}" font-size="8.2" fill="{t['ink']}">CLEARING PRICE</text>
+  <path d="{eng_p}" fill="none" stroke="{a6}" stroke-width="1.5"/>
+  <path d="{dut_p}" fill="none" stroke="{t['terracotta']}" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+  <!-- Animated English & Dutch price tracers -->
+  <circle r="2.6" fill="{a6}">
+    <animateMotion dur="5.5s" repeatCount="indefinite" path="{eng_p}"/>
+  </circle>
+  <circle r="2.6" fill="{t['terracotta']}">
+    <animateMotion dur="5.5s" repeatCount="indefinite" path="{dut_p}"/>
+  </circle>
+
+  <!-- Clearing intersection marker with calm pulse -->
+  <circle cx="210" cy="89" r="4.2" fill="{a6}"/>
+  <circle cx="210" cy="89" r="5" fill="none" stroke="{a6}" stroke-width="1" opacity="0.5">
+    <animate attributeName="r" values="4.5;13;4.5" dur="3.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.6;0;0.6" dur="3.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="222" y="92" font-family="{FONT_MONO}" font-size="8.2" fill="{t['ink']}">CLEARING PRICE</text>
   <text x="326" y="61" font-family="{FONT_MONO}" font-size="8" fill="{a6}">ENGLISH ↑</text>
   <text x="356" y="118" font-family="{FONT_MONO}" font-size="8" fill="{t['terracotta']}">DUTCH ↓</text>'''
     (PROJECTS / f"auction-platform-{theme}.svg").write_text(
@@ -364,16 +482,21 @@ def build_projects(theme):
 
 
 # ---------------------------------------------------------------------------
-# 3. Illustration: Workshop Systems Map (Direction B precision on Direction A paper)
+# 3. Animated Workshop Systems Map
 # ---------------------------------------------------------------------------
 
 def build_systems_map(theme):
     t = TOKENS[theme]
     dots = micro_dot_grid(32, 46, 864, 170, 24, t["subtle"], radius=0.65, opacity=0.32)
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 896 200" width="896" height="200" role="img" aria-label="Workshop Systems Map connecting Intelligent Systems, Markets and Math, Products and Infrastructure, and Hardware and Craft">
-  <rect width="896" height="200" rx="8" fill="{t['bg']}" stroke="{t['rule']}" stroke-width="1"/>
-  {corner_crosshairs(896, 200, 12, t['subtle'], arm=3.5)}
+    arc_bot = "M 122,144 C 122,174 562,174 562,144"
+    arc_top = "M 342,60 C 342,42 780,42 780,60"
+    spine = "M 212,102 L 692,102"
+
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 896 202" width="896" height="202" role="img" aria-label="Animated Workshop Systems Map connecting Intelligent Systems, Markets and Math, Products and Infrastructure, and Hardware and Craft">
+{MOTION_STYLE}
+  <rect width="896" height="202" rx="8" fill="{t['bg']}" stroke="{t['rule']}" stroke-width="1"/>
+  {corner_crosshairs(896, 202, 12, t['subtle'], arm=3.5)}
 
   <text x="28" y="25" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="1.2" fill="{t['muted']}">WORKSHOP MAP // HOW THE THREADS CONNECT</text>
   <text x="868" y="25" text-anchor="end" font-family="{FONT_MONO}" font-size="9" fill="{t['subtle']}">4 DOMAINS · 10+ PUBLIC BUILDS</text>
@@ -385,12 +508,23 @@ def build_systems_map(theme):
 
   <!-- Cross-domain conceptual edges -->
   <g stroke="{t['muted']}" stroke-width="1" opacity="0.55" fill="none">
-    <path d="M 212,102 C 232,102 232,102 252,102"/>
-    <path d="M 432,102 C 452,102 452,102 472,102"/>
-    <path d="M 652,102 C 672,102 672,102 692,102"/>
-    <path d="M 122,146 C 122,174 562,174 562,146" stroke-dasharray="3,3"/>
-    <path d="M 342,60 C 342,44 780,44 780,60" stroke-dasharray="3,3"/>
+    <path d="M 212,102 L 252,102"/>
+    <path d="M 432,102 L 472,102"/>
+    <path d="M 652,102 L 692,102"/>
+    <path d="{arc_bot}" stroke-dasharray="3,3"/>
+    <path d="{arc_top}" stroke-dasharray="3,3"/>
   </g>
+
+  <!-- Subtle flowing signal dots along connecting threads -->
+  <circle r="2.4" fill="{t['terracotta']}">
+    <animateMotion dur="6.5s" repeatCount="indefinite" path="{arc_bot}"/>
+  </circle>
+  <circle r="2.4" fill="{t['forest']}">
+    <animateMotion dur="7.5s" repeatCount="indefinite" path="{arc_top}"/>
+  </circle>
+  <circle r="2.2" fill="{t['cobalt']}" opacity="0.8">
+    <animateMotion dur="8s" repeatCount="indefinite" path="{spine}"/>
+  </circle>
 
   <!-- Node 1 -->
   <rect x="32" y="60" width="180" height="84" rx="6" fill="{t['surface']}" stroke="{t['terracotta']}" stroke-width="1.2"/>
@@ -420,7 +554,7 @@ def build_systems_map(theme):
   <text x="706" y="116" font-family="{FONT_SANS}" font-size="11.5" fill="{t['ink']}">RLHF Robotics Capstone</text>
   <text x="706" y="132" font-family="{FONT_SANS}" font-size="11" fill="{t['muted']}">Photo · Music · BJJ</text>
 
-  <text x="448" y="186" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" fill="{t['muted']}">SHARED THREADS: DETERMINISTIC VERIFICATION · EMPIRICAL HONESTY · HUMAN-READABLE INTERFACES</text>
+  <text x="448" y="188" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" fill="{t['muted']}">SHARED THREADS: DETERMINISTIC VERIFICATION · EMPIRICAL HONESTY · HUMAN-READABLE INTERFACES</text>
 </svg>'''
     (ILLUST / f"systems-map-{theme}.svg").write_text(svg)
 
@@ -475,7 +609,7 @@ def main():
         build_projects(theme)
         build_systems_map(theme)
     build_social_preview()
-    print("Generated full visual asset suite in assets/.")
+    print("Generated full animated visual asset suite in assets/.")
 
 
 if __name__ == "__main__":

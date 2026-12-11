@@ -1,4 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 172" width="432" height="172" role="img" aria-label="Aegis — Markets &amp; Mathematics conceptual diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 172" width="432" height="172" role="img" aria-label="Aegis — Markets &amp; Mathematics animated conceptual schematic">
+  <style>
+    @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+    @keyframes ringPulse { 0% { opacity: 0.55; r: 3.5; } 100% { opacity: 0; r: 16; } }
+    .live-dot { animation: pulse 3.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
   <rect width="432" height="172" rx="8" fill="#161614" stroke="#2E2D28" stroke-width="1"/>
   <g stroke="#77756D" stroke-width="0.9" opacity="0.7"><path d="M 7,10 H 13 M 10,7 V 13"/><path d="M 419,10 H 425 M 422,7 V 13"/><path d="M 7,162 H 13 M 10,159 V 165"/><path d="M 419,162 H 425 M 422,159 V 165"/></g>
 
@@ -86,6 +94,14 @@
   <text x="199" y="53" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" fill="#5F997D">2020 REGIME SHIFT · ACI ADAPTS</text>
   <rect x="30" y="44" width="76" height="16" rx="3" fill="#1F1E1B" stroke="#2E2D28" stroke-width="0.8"/>
   <text x="68" y="55" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8" fill="#ECEAE2">95.0% COV</text>
+
+  <!-- Animated walk-forward tracking point -->
+  <circle r="6" fill="#5F997D" opacity="0.22">
+    <animateMotion dur="8.5s" repeatCount="indefinite" path="M 30.0,92.0 L 38.6,89.9 L 47.2,87.8 L 55.8,86.1 L 64.4,84.6 L 73.0,83.6 L 81.6,83.1 L 90.2,83.1 L 98.8,83.5 L 107.4,84.5 L 116.0,85.8 L 124.6,87.5 L 133.2,89.1 L 141.8,90.6 L 150.4,91.6 L 159.0,91.8 L 167.6,91.4 L 176.2,90.5 L 184.8,89.7 L 193.4,89.6 L 202.0,90.4 L 210.6,91.8 L 219.2,93.2 L 227.8,94.1 L 236.4,94.1 L 245.0,93.3 L 253.6,91.9 L 262.2,90.0 L 270.8,88.1 L 279.4,86.3 L 288.0,84.9 L 296.6,83.8 L 305.2,83.1 L 313.8,83.0 L 322.4,83.4 L 331.0,84.3 L 339.6,85.6 L 348.2,87.3 L 356.8,89.3 L 365.4,91.4 L 374.0,93.6 L 382.6,95.6 L 391.2,97.5 L 399.8,99.0"/>
+  </circle>
+  <circle r="2.8" fill="#5F997D">
+    <animateMotion dur="8.5s" repeatCount="indefinite" path="M 30.0,92.0 L 38.6,89.9 L 47.2,87.8 L 55.8,86.1 L 64.4,84.6 L 73.0,83.6 L 81.6,83.1 L 90.2,83.1 L 98.8,83.5 L 107.4,84.5 L 116.0,85.8 L 124.6,87.5 L 133.2,89.1 L 141.8,90.6 L 150.4,91.6 L 159.0,91.8 L 167.6,91.4 L 176.2,90.5 L 184.8,89.7 L 193.4,89.6 L 202.0,90.4 L 210.6,91.8 L 219.2,93.2 L 227.8,94.1 L 236.4,94.1 L 245.0,93.3 L 253.6,91.9 L 262.2,90.0 L 270.8,88.1 L 279.4,86.3 L 288.0,84.9 L 296.6,83.8 L 305.2,83.1 L 313.8,83.0 L 322.4,83.4 L 331.0,84.3 L 339.6,85.6 L 348.2,87.3 L 356.8,89.3 L 365.4,91.4 L 374.0,93.6 L 382.6,95.6 L 391.2,97.5 L 399.8,99.0"/>
+  </circle>
 
   <!-- Workbench spec footer -->
   <line x1="20" y1="145" x2="412" y2="145" stroke="#2E2D28" stroke-width="0.8"/>

@@ -1,4 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 172" width="432" height="172" role="img" aria-label="Kodu — Products &amp; Infrastructure conceptual diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 172" width="432" height="172" role="img" aria-label="Kodu — Products &amp; Infrastructure animated conceptual schematic">
+  <style>
+    @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+    @keyframes ringPulse { 0% { opacity: 0.55; r: 3.5; } 100% { opacity: 0; r: 16; } }
+    .live-dot { animation: pulse 3.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
   <rect width="432" height="172" rx="8" fill="#F4F1EA" stroke="#DAD4C8" stroke-width="1"/>
   <g stroke="#87897F" stroke-width="0.9" opacity="0.7"><path d="M 7,10 H 13 M 10,7 V 13"/><path d="M 419,10 H 425 M 422,7 V 13"/><path d="M 7,162 H 13 M 10,159 V 165"/><path d="M 419,162 H 425 M 422,159 V 165"/></g>
 
@@ -82,11 +90,20 @@
   <text x="79" y="85" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="600" fill="#20211F">EUR LEDGER</text>
   <text x="79" y="100" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.8" fill="#62655D">DEBIT / CREDIT</text>
 
-  <g stroke="#68577A" stroke-width="1.2" fill="none">
+  <g stroke="#68577A" stroke-width="1.2" fill="none" opacity="0.7">
     <path d="M 126,89 C 166,89 170,56 210,56"/>
     <path d="M 126,89 L 210,89"/>
     <path d="M 126,89 C 166,89 170,122 210,122"/>
   </g>
+  <circle r="2.5" fill="#68577A">
+    <animateMotion dur="2.8s" begin="0s" repeatCount="indefinite" path="M 126,89 C 166,89 170,56 210,56"/>
+  </circle>
+  <circle r="2.5" fill="#62655D">
+    <animateMotion dur="2.8s" begin="0.9s" repeatCount="indefinite" path="M 126,89 L 210,89"/>
+  </circle>
+  <circle r="2.5" fill="#68577A">
+    <animateMotion dur="2.8s" begin="1.8s" repeatCount="indefinite" path="M 126,89 C 166,89 170,122 210,122"/>
+  </circle>
 
   <rect x="210" y="45" width="184" height="22" rx="4" fill="#F4F1EA" stroke="#68577A" stroke-width="1.1"/>
   <text x="302" y="59" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" fill="#20211F">EUR_INTERNAL · INSTANT BOOK</text>

@@ -1,6 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 896 200" width="896" height="200" role="img" aria-label="Workshop Systems Map connecting Intelligent Systems, Markets and Math, Products and Infrastructure, and Hardware and Craft">
-  <rect width="896" height="200" rx="8" fill="#F4F1EA" stroke="#DAD4C8" stroke-width="1"/>
-  <g stroke="#87897F" stroke-width="0.9" opacity="0.7"><path d="M 8.5,12 H 15.5 M 12,8.5 V 15.5"/><path d="M 880.5,12 H 887.5 M 884,8.5 V 15.5"/><path d="M 8.5,188 H 15.5 M 12,184.5 V 191.5"/><path d="M 880.5,188 H 887.5 M 884,184.5 V 191.5"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 896 202" width="896" height="202" role="img" aria-label="Animated Workshop Systems Map connecting Intelligent Systems, Markets and Math, Products and Infrastructure, and Hardware and Craft">
+  <style>
+    @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+    @keyframes ringPulse { 0% { opacity: 0.55; r: 3.5; } 100% { opacity: 0; r: 16; } }
+    .live-dot { animation: pulse 3.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  <rect width="896" height="202" rx="8" fill="#F4F1EA" stroke="#DAD4C8" stroke-width="1"/>
+  <g stroke="#87897F" stroke-width="0.9" opacity="0.7"><path d="M 8.5,12 H 15.5 M 12,8.5 V 15.5"/><path d="M 880.5,12 H 887.5 M 884,8.5 V 15.5"/><path d="M 8.5,190 H 15.5 M 12,186.5 V 193.5"/><path d="M 880.5,190 H 887.5 M 884,186.5 V 193.5"/></g>
 
   <text x="28" y="25" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="1.2" fill="#62655D">WORKSHOP MAP // HOW THE THREADS CONNECT</text>
   <text x="868" y="25" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#87897F">4 DOMAINS · 10+ PUBLIC BUILDS</text>
@@ -221,12 +229,23 @@
 
   <!-- Cross-domain conceptual edges -->
   <g stroke="#62655D" stroke-width="1" opacity="0.55" fill="none">
-    <path d="M 212,102 C 232,102 232,102 252,102"/>
-    <path d="M 432,102 C 452,102 452,102 472,102"/>
-    <path d="M 652,102 C 672,102 672,102 692,102"/>
-    <path d="M 122,146 C 122,174 562,174 562,146" stroke-dasharray="3,3"/>
-    <path d="M 342,60 C 342,44 780,44 780,60" stroke-dasharray="3,3"/>
+    <path d="M 212,102 L 252,102"/>
+    <path d="M 432,102 L 472,102"/>
+    <path d="M 652,102 L 692,102"/>
+    <path d="M 122,144 C 122,174 562,174 562,144" stroke-dasharray="3,3"/>
+    <path d="M 342,60 C 342,42 780,42 780,60" stroke-dasharray="3,3"/>
   </g>
+
+  <!-- Subtle flowing signal dots along connecting threads -->
+  <circle r="2.4" fill="#B04E31">
+    <animateMotion dur="6.5s" repeatCount="indefinite" path="M 122,144 C 122,174 562,174 562,144"/>
+  </circle>
+  <circle r="2.4" fill="#3C6652">
+    <animateMotion dur="7.5s" repeatCount="indefinite" path="M 342,60 C 342,42 780,42 780,60"/>
+  </circle>
+  <circle r="2.2" fill="#4361A3" opacity="0.8">
+    <animateMotion dur="8s" repeatCount="indefinite" path="M 212,102 L 692,102"/>
+  </circle>
 
   <!-- Node 1 -->
   <rect x="32" y="60" width="180" height="84" rx="6" fill="#ECE8DE" stroke="#B04E31" stroke-width="1.2"/>
@@ -256,5 +275,5 @@
   <text x="706" y="116" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#20211F">RLHF Robotics Capstone</text>
   <text x="706" y="132" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#62655D">Photo · Music · BJJ</text>
 
-  <text x="448" y="186" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" fill="#62655D">SHARED THREADS: DETERMINISTIC VERIFICATION · EMPIRICAL HONESTY · HUMAN-READABLE INTERFACES</text>
+  <text x="448" y="188" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" fill="#62655D">SHARED THREADS: DETERMINISTIC VERIFICATION · EMPIRICAL HONESTY · HUMAN-READABLE INTERFACES</text>
 </svg>
