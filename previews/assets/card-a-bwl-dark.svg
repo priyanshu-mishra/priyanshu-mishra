@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 162" width="432" height="162" role="img" aria-label="Better with Less Studio — NLP &amp; Small Models">
+  <rect width="432" height="162" rx="8" fill="#161614" stroke="#2D2C27" stroke-width="1"/>
+  <text x="20" y="24" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#CCA052" font-weight="600">04</text>
+  <text x="42" y="24" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#9A988E" letter-spacing="1.1">NLP &amp; SMALL MODELS</text>
+  <line x1="20" y1="32" x2="412" y2="32" stroke="#2D2C27" stroke-width="0.8"/>
+
+  <rect x="44" y="42" width="118" height="68" rx="6" fill="#161614" stroke="#ECEAE2" stroke-width="1.2"/>
+  <text x="103" y="72" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#ECEAE2">1.72M</text>
+  <text x="103" y="90" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5" fill="#9A988E">SPECIALIST</text>
+  <line x1="168" y1="76" x2="256" y2="76" stroke="#CCA052" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="212" y="68" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5" fill="#CCA052">290× SMALLER</text>
+  <rect x="262" y="34" width="126" height="84" rx="6" fill="#1F1E1B" stroke="#9A988E" stroke-width="1.1"/>
+  <text x="325" y="72" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#9A988E">494M</text>
+  <text x="325" y="90" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5" fill="#9A988E">QWEN2.5 + LORA</text>
+  <text x="44" y="140" font-family="'IBM Plex Mono', monospace" font-size="9" fill="#9A988E">PYTORCH REPLICATION · 17-SCENE INTERACTIVE PROGRAMME</text>
+</svg>

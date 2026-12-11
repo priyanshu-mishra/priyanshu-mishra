@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GitHub Profile Redesign — 3 Creative Directions Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gh-bg: #ffffff;
+    --gh-canvas: #f6f8fa;
+    --gh-border: #d0d7de;
+    --gh-text: #1f2328;
+    --gh-muted: #656d76;
+    --gh-link: #0969da;
+    --gh-code-bg: rgba(175,184,193,0.2);
+    --toolbar-bg: #18181b;
+    --toolbar-text: #f4f4f5;
+  }
+  [data-theme="dark"] {
+    --gh-bg: #0d1117;
+    --gh-canvas: #010409;
+    --gh-border: #30363d;
+    --gh-text: #e6edf3;
+    --gh-muted: #8b949e;
+    --gh-link: #58a6ff;
+    --gh-code-bg: rgba(110,118,129,0.25);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    background: var(--gh-canvas);
+    color: var(--gh-text);
+    transition: background .2s, color .2s;
+  }
+  /* Floating studio toolbar */
+  .studio-bar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--toolbar-bg); color: var(--toolbar-text);
+    padding: 10px 20px; display: flex; flex-wrap: wrap; gap: 12px;
+    align-items: center; justify-content: space-between;
+    border-bottom: 1px solid #2e2e33;
+    font-size: 13px;
+  }
+  .studio-bar .brand { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #d4d4d8; }
+  .btn-group { display: inline-flex; background: #27272a; border-radius: 7px; padding: 3px; gap: 3px; }
+  .btn {
+    border: 0; background: transparent; color: #a1a1aa; padding: 6px 12px;
+    border-radius: 5px; cursor: pointer; font-size: 12.5px; font-weight: 500;
+    transition: all .15s;
+  }
+  .btn:hover { color: #fff; }
+  .btn.active { background: #f4f1ea; color: #18181b; }
+  .badge-rec { font-size: 10px; background: #c45d3e; color: #fff; padding: 1px 5px; border-radius: 4px; margin-left: 4px; vertical-align: middle; }
+
+  /* Realistic GitHub Profile Frame */
+  .viewport-shell {
+    margin: 24px auto 64px;
+    padding: 0 16px;
+    max-width: 1280px;
+    transition: max-width .25s ease;
+  }
+  .viewport-shell.mobile {
+    max-width: 422px;
+  }
+  .gh-frame {
+    background: var(--gh-bg);
+    border: 1px solid var(--gh-border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+  }
+  .gh-header {
+    background: var(--gh-canvas);
+    border-bottom: 1px solid var(--gh-border);
+    padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 13px; color: var(--gh-muted);
+  }
+  .gh-body {
+    display: grid;
+    grid-template-columns: 272px minmax(0, 1fr);
+    gap: 28px;
+    padding: 28px 28px 40px;
+  }
+  .viewport-shell.mobile .gh-body {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 20px;
+  }
+  .gh-sidebar { font-size: 14px; }
+  .avatar-ph {
+    width: 240px; height: 240px; border-radius: 50%;
+    background: linear-gradient(135deg, #2b2d2a, #416b57);
+    border: 1px solid var(--gh-border);
+    display: flex; align-items: center; justify-content: center;
+    color: #f4f1ea; font-family: 'Instrument Serif', serif; font-size: 56px;
+    margin-bottom: 14px;
+  }
+  .viewport-shell.mobile .avatar-ph { width: 72px; height: 72px; font-size: 24px; }
+  .gh-name { font-size: 22px; font-weight: 600; margin: 0; }
+  .gh-login { font-size: 17px; color: var(--gh-muted); margin: 0 0 12px; font-weight: 300; }
+  .gh-bio { font-size: 14px; line-height: 1.45; margin: 0 0 14px; }
+  .gh-meta { list-style: none; padding: 0; margin: 0; font-size: 13px; color: var(--gh-muted); display: flex; flex-direction: column; gap: 6px; }
+
+  /* Markdown README Box */
+  .readme-box {
+    border: 1px solid var(--gh-border);
+    border-radius: 6px;
+    padding: 24px 28px;
+    background: var(--gh-bg);
+  }
+  .viewport-shell.mobile .readme-box { padding: 14px; }
+  .readme-crumb {
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--gh-muted);
+    margin-bottom: 16px;
+  }
+  .markdown-body { font-size: 15px; line-height: 1.6; }
+  .markdown-body img { max-width: 100%; height: auto; display: block; }
+  .markdown-body h2 {
+    font-size: 1.25em; font-weight: 600; padding-bottom: 6px;
+    border-bottom: 1px solid var(--gh-border); margin: 28px 0 14px;
+  }
+  .markdown-body h3 { font-size: 1.05em; font-weight: 600; margin: 16px 0 6px; }
+  .markdown-body a { color: var(--gh-link); text-decoration: none; }
+  .markdown-body a:hover { text-decoration: underline; }
+  .markdown-body code {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 85%; padding: .2em .4em; border-radius: 4px; background: var(--gh-code-bg);
+  }
+  .markdown-body table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  .markdown-body td, .markdown-body th {
+    border: 1px solid var(--gh-border); padding: 10px 12px; vertical-align: top; text-align: left;
+  }
+  .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .viewport-shell.mobile .card-grid { grid-template-columns: 1fr; }
+  .card-cell {
+    border: 1px solid var(--gh-border); border-radius: 8px; padding: 12px;
+  }
+  .card-meta { font-size: 12.5px; color: var(--gh-muted); margin: 6px 0; }
+  .card-links { font-size: 13px; font-weight: 500; }
+  .direction-pane { display: none; }
+  .direction-pane.active { display: block; }
+  .note-banner {
+    margin: 14px 0 0; padding: 12px 16px; border-radius: 8px;
+    border: 1px solid var(--gh-border); background: var(--gh-canvas);
+    font-size: 13px; color: var(--gh-muted); line-height: 1.5;
+  }
+  .note-banner strong { color: var(--gh-text); }
+</style>
+</head>
+<body data-theme="light">
+
+<div class="studio-bar">
+  <div class="brand">WORKSHOP REDESIGN // 3 CREATIVE DIRECTIONS</div>
+  <div class="btn-group" id="dir-buttons">
+    <button class="btn active" data-dir="a">A · The Monograph <span class="badge-rec">REC</span></button>
+    <button class="btn" data-dir="b">B · The Workbench</button>
+    <button class="btn" data-dir="c">C · The Field Notebook</button>
+  </div>
+  <div style="display:flex; gap:10px;">
+    <div class="btn-group" id="theme-buttons">
+      <button class="btn active" data-set-theme="light">GitHub Light</button>
+      <button class="btn" data-set-theme="dark">GitHub Dark</button>
+    </div>
+    <div class="btn-group" id="vp-buttons">
+      <button class="btn active" data-vp="desktop">Desktop 1440</button>
+      <button class="btn" data-vp="mobile">Mobile 390</button>
+    </div>
+  </div>
+</div>
+
+<div class="viewport-shell" id="viewport">
+  <div class="gh-frame">
+    <div class="gh-header">
+      <div><strong>github.com / priyanshu-mishra</strong> · Overview · Repositories (20)</div>
+      <div id="active-label">Direction A — The Monograph (Warm Editorial)</div>
+    </div>
+
+    <div class="gh-body">
+      <!-- Simulated Native GitHub Sidebar -->
+      <aside class="gh-sidebar">
+        <div class="avatar-ph">PM</div>
+        <h1 class="gh-name">Priyanshu Mishra</h1>
+        <p class="gh-login">priyanshu-mishra</p>
+        <p class="gh-bio">Engineer by training, builder by nature. Exploring software, AI, financial markets, mathematics, and design.</p>
+        <ul class="gh-meta">
+          <li>Frankfurt School · NYU</li>
+          <li>Frankfurt am Main, Germany</li>
+          <li>https://priyanshumishra.com</li>
+          <li>linkedin.com/in/priyanshu-mishra-</li>
+        </ul>
+      </aside>
+
+      <!-- Simulated GitHub Profile README Container -->
+      <main>
+        <div class="readme-box">
+          <div class="readme-crumb">priyanshu-mishra / README.md</div>
+
+          <!-- ================= DIRECTION A ================= -->
+          <article class="markdown-body direction-pane active" id="pane-a">
+            <img class="theme-img" data-light="assets/hero-a-light.svg" data-dark="assets/hero-a-dark.svg" src="assets/hero-a-light.svg" alt="Direction A Monograph Hero"/>
+
+            <p style="margin-top:18px;">
+              Hey, I'm Priyanshu. I like understanding how systems work, exploring unfamiliar ideas, and building tangible things with what I learn. Currently studying Financial Technology in Frankfurt, after finishing my engineering degree at NYU.
+            </p>
+
+            <h2>Selected Work</h2>
+            <div class="card-grid">
+              <div class="card-cell">
+                <img class="theme-img" data-light="assets/card-a-credit-light.svg" data-dark="assets/card-a-credit-dark.svg" src="assets/card-a-credit-light.svg" alt="Agentic Credit Platform"/>
+                <h3>Agentic Credit Platform</h3>
+                <p class="card-meta">Multi-agent credit research separating parallel LLM reasoning from deterministic Python <code>Decimal</code> SEC/ESEF math, 9-check verification, and human approval.</p>
+                <div class="card-links"><a href="#">Repository</a> · <a href="#">Live Workbench</a> · <code>LangGraph</code> <code>FastAPI</code> <code>Next.js</code></div>
+              </div>
+              <div class="card-cell">
+                <img class="theme-img" data-light="assets/card-a-aegis-light.svg" data-dark="assets/card-a-aegis-dark.svg" src="assets/card-a-aegis-light.svg" alt="Aegis"/>
+                <h3>Aegis — Conformal Portfolio Risk</h3>
+                <p class="card-meta">Adaptive conformal prediction around volatility and VaR forecasts, audited walk-forward across 1,712 unseen trading days (95.0% coverage; 0.93% 99% VaR breaches).</p>
+                <div class="card-links"><a href="#">Repository</a> · <a href="#">Guided Study</a> · <code>Python</code> <code>Conformal</code> <code>Basel</code></div>
+              </div>
+              <div class="card-cell">
+                <img class="theme-img" data-light="assets/card-a-apex-light.svg" data-dark="assets/card-a-apex-dark.svg" src="assets/card-a-apex-light.svg" alt="Apex Arena"/>
+                <h3>Apex Arena</h3>
+                <p class="card-meta">Deterministic Rust fixed-point L3 order book, embedded <code>revm</code> AMM, and Markov-Hawkes chaos engine for stress-testing AI trading agents.</p>
+                <div class="card-links"><a href="#">Repository</a> · <a href="#">Live Arena</a> · <code>Rust</code> <code>revm</code> <code>PyO3</code> <code>MCP</code></div>
+              </div>
+              <div class="card-cell">
+                <img class="theme-img" data-light="assets/card-a-bwl-light.svg" data-dark="assets/card-a-bwl-dark.svg" src="assets/card-a-bwl-light.svg" alt="Better with Less Studio"/>
+                <h3>Better with Less Studio</h3>
+                <p class="card-meta">Empirical replication of small specialist Transformers (1.5M–1.7M params) vs. Qwen2.5-0.5B on synthetic financial receipt understanding, with a 17-scene web programme.</p>
+                <div class="card-links"><a href="#">Repository</a> · <a href="#">Interactive Demo</a> · <code>PyTorch</code> <code>NLP</code> <code>TypeScript</code></div>
+              </div>
+            </div>
+
+            <h2>Other Explorations &amp; Archive</h2>
+            <table>
+              <thead><tr><th>Index</th><th>Project</th><th>What it explores</th></tr></thead>
+              <tbody>
+                <tr><td><code>05</code></td><td><strong><a href="#">Kodu</a></strong></td><td>Hybrid P2P payments bridging a PostgreSQL EUR double-entry ledger, bank rails, and multi-chain crypto.</td></tr>
+                <tr><td><code>06</code></td><td><strong><a href="#">Auction Platform</a></strong></td><td>Real-time First-Price, Vickrey, English, and Dutch auction simulator with classroom mode.</td></tr>
+                <tr><td><code>07</code></td><td><strong><a href="#">Ad Recommendation System</a></strong></td><td>Two-Tower neural network retrieval experiment with FastAPI inference.</td></tr>
+                <tr><td><code>08</code></td><td><strong><a href="#">Design Innovation (NYUAD)</a></strong></td><td>Custom PCB design, 3D CAD enclosures, and embedded C++ firmware.</td></tr>
+                <tr><td><code>09</code></td><td><strong><a href="#">Veritas</a></strong></td><td>Chrome extension comparing political news framing across sources (Mozilla Open Lab 2020).</td></tr>
+              </tbody>
+            </table>
+
+            <h2>Elsewhere &amp; Away from the Keyboard</h2>
+            <p>Outside engineering, I spend time on photography, music composition and production, Brazilian Jiu-Jitsu, and public speaking. You can find longer notes and work at <a href="#">priyanshumishra.com</a> or connect on <a href="#">LinkedIn</a>.</p>
+
+            <div class="note-banner">
+              <strong>Direction A — The Monograph (Recommended):</strong> Warm editorial paper &amp; ink foundation with restrained project accents, mathematical Lissajous hero, numbered 2-column visual plates, and clean Markdown index tables. Scales effortlessly from 1440px desktop to 390px mobile.
+            </div>
+          </article>
+
+          <!-- ================= DIRECTION B ================= -->
+          <article class="markdown-body direction-pane" id="pane-b">
+            <img class="theme-img" data-light="assets/hero-b-light.svg" data-dark="assets/hero-b-dark.svg" src="assets/hero-b-light.svg" alt="Direction B Workbench Hero"/>
+
+            <h2>Active Bench // Selected Systems</h2>
+            <table>
+              <thead><tr><th>ID</th><th>System</th><th>Architecture &amp; Scope</th><th>Links</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><code>SYS-01</code></td>
+                  <td><strong>Agentic Credit Platform</strong><br><sub>AI / Financial Kernel</sub></td>
+                  <td>5-stage LangGraph multi-agent workflow over deterministic Python <code>Decimal</code> SEC/ESEF math, 9-check verifier, SHA-256 human approval gate (364 pytest + 10 E2E).</td>
+                  <td><a href="#">Repo</a><br><a href="#">Live</a></td>
+                </tr>
+                <tr>
+                  <td><code>SYS-02</code></td>
+                  <td><strong>Aegis</strong><br><sub>Quantitative Risk</sub></td>
+                  <td>Adaptive Conformal Inference for portfolio volatility &amp; VaR; audited walk-forward across 1,712 unseen trading days; 201 offline tests; nightly CI refresh.</td>
+                  <td><a href="#">Repo</a><br><a href="#">Study</a></td>
+                </tr>
+                <tr>
+                  <td><code>SYS-03</code></td>
+                  <td><strong>Apex Arena</strong><br><sub>Rust Simulation</sub></td>
+                  <td>Fixed-point Rust L3 order book + embedded <code>revm</code> AMM + Markov-Hawkes chaos engine + Python/MCP SDK; 5/5 identical SHA-256 replay proof.</td>
+                  <td><a href="#">Repo</a><br><a href="#">Arena</a></td>
+                </tr>
+                <tr>
+                  <td><code>SYS-04</code></td>
+                  <td><strong>Better with Less Studio</strong><br><sub>Small-Model NLP</sub></td>
+                  <td>PyTorch replication comparing 1.5M–1.7M specialist Transformers against Qwen2.5-0.5B + LoRA on synthetic bank receipts; 17-scene web programme.</td>
+                  <td><a href="#">Repo</a><br><a href="#">Demo</a></td>
+                </tr>
+                <tr>
+                  <td><code>SYS-05</code></td>
+                  <td><strong>Kodu</strong><br><sub>Payments / Ledger</sub></td>
+                  <td>Hybrid P2P payments uniting atomic PostgreSQL double-entry EUR books, bank rails, and Thirdweb multi-chain settlement.</td>
+                  <td><a href="#">Repo</a></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h2>Secondary Builds &amp; Hardware</h2>
+            <p><code>auction-platform</code> (real-time mechanism design simulator) · <code>Ad-Recommendation-System</code> (Two-Tower neural retrieval) · <code>Design-Innovation-NYUAD</code> (custom PCB + embedded C++) · <code>Veritas</code> (news bias Chrome extension) · <code>priyanshumishra.com</code></p>
+
+            <h2>Profile Spec</h2>
+            <p><strong>Education:</strong> MSc Financial Technology (Frankfurt School, 2025–2027) · BSc General/Computer Engineering (NYU, 2019–2024)<br>
+            <strong>Offline:</strong> Photography · Music composition &amp; production · Brazilian Jiu-Jitsu · Public speaking<br>
+            <strong>Links:</strong> <a href="#">priyanshumishra.com</a> · <a href="#">LinkedIn</a> · <a href="#">X</a></p>
+
+            <div class="note-banner">
+              <strong>Direction B — The Workbench:</strong> Drafting-grid schematic hero, tabular engineering spec layout, high information density, and zero ornament. Very strong for quant/systems hiring managers, slightly cooler and less personal than Direction A.
+            </div>
+          </article>
+
+          <!-- ================= DIRECTION C ================= -->
+          <article class="markdown-body direction-pane" id="pane-c">
+            <img class="theme-img" data-light="assets/hero-c-light.svg" data-dark="assets/hero-c-dark.svg" src="assets/hero-c-light.svg" alt="Direction C Field Notebook Hero"/>
+
+            <h2>Threads of Inquiry</h2>
+
+            <p><strong>Can multi-agent AI write institutional credit research without inventing a single number?</strong><br>
+            → <a href="#"><strong>Agentic Credit Platform</strong></a> (<a href="#">live workbench</a>) — splits parallel LangGraph reasoning from deterministic Python <code>Decimal</code> SEC/ESEF arithmetic, guarded by a 9-check verifier and SHA-256 human approval.</p>
+
+            <p><strong>How do you make a portfolio risk model honest when the market regime breaks?</strong><br>
+            → <a href="#"><strong>Aegis</strong></a> (<a href="#">guided study</a>) — wraps volatility and VaR forecasts in adaptive conformal prediction intervals and audits them walk-forward across 1,712 unseen trading days (including the 2020 crash).</p>
+
+            <p><strong>What happens when you test AI trading agents against a market that actually fights back?</strong><br>
+            → <a href="#"><strong>Apex Arena</strong></a> (<a href="#">live arena</a>) — a deterministic Rust L3 order book, embedded <code>revm</code> AMM, and Markov-Hawkes chaos engine with a 1-second reasoning barrier.</p>
+
+            <p><strong>Can a 1.7M-parameter specialist read messy bank receipts as well as a model 290× larger?</strong><br>
+            → <a href="#"><strong>Better with Less Studio</strong></a> (<a href="#">17-scene demo</a>) — a PyTorch replication and interactive web programme comparing tiny custom Transformers against Qwen2.5-0.5B.</p>
+
+            <p><strong>What does a single payment interface look like across EUR ledgers, banks, and blockchains?</strong><br>
+            → <a href="#"><strong>Kodu</strong></a> — a hybrid P2P payment app built on an atomic PostgreSQL double-entry ledger and multi-chain settlement.</p>
+
+            <h2>Currently Exploring &amp; Smaller Rabbit Holes</h2>
+            <ul>
+              <li><strong>Mechanism design in the browser:</strong> <a href="#">auction-platform</a> — live First-Price, Vickrey, English, and Dutch auctions for classroom experiments.</li>
+              <li><strong>Embedding retrieval:</strong> <a href="#">Ad-Recommendation-System</a> — Two-Tower neural network experiment.</li>
+              <li><strong>Hardware &amp; earlier builds:</strong> <a href="#">Design-Innovation-NYUAD</a> (custom PCB + C++ firmware), <a href="#">Veritas</a> (news framing extension), <a href="#">Capstone-2023</a> (RLHF robot navigation design doc).</li>
+            </ul>
+
+            <h2>Away from the Keyboard</h2>
+            <p>Photography, composing and producing music, Brazilian Jiu-Jitsu, and public speaking. More writing and projects live at <a href="#">priyanshumishra.com</a>.</p>
+
+            <div class="note-banner">
+              <strong>Direction C — The Field Notebook:</strong> Question-led digital garden with mathematical flow-field hero and essayistic rhythm. Warm, human, and unmistakable—though lighter on per-project visual artifacts unless paired with subtle thumbnails.
+            </div>
+          </article>
+
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<script>
+  const labels = {
+    a: "Direction A — The Monograph (Warm Editorial & Independent Studio)",
+    b: "Direction B — The Workbench (Technical Workshop & Precision Spec)",
+    c: "Direction C — The Field Notebook (Digital Garden & Personal Index)"
+  };
+  let currentTheme = "light";
+
+  function syncImages() {
+    document.querySelectorAll(".theme-img").forEach(img => {
+      img.src = img.dataset[currentTheme];
+    });
+  }
+
+  document.querySelectorAll("#dir-buttons .btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#dir-buttons .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const dir = btn.dataset.dir;
+      document.querySelectorAll(".direction-pane").forEach(p => p.classList.remove("active"));
+      document.getElementById("pane-" + dir).classList.add("active");
+      document.getElementById("active-label").textContent = labels[dir];
+    });
+  });
+
+  document.querySelectorAll("#theme-buttons .btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#theme-buttons .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentTheme = btn.dataset.setTheme;
+      document.body.setAttribute("data-theme", currentTheme);
+      syncImages();
+    });
+  });
+
+  document.querySelectorAll("#vp-buttons .btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#vp-buttons .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("viewport").classList.toggle("mobile", btn.dataset.vp === "mobile");
+    });
+  });
+</script>
+</body>
+</html>

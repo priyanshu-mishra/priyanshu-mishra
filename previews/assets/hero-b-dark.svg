@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 896 270" width="896" height="270" role="img" aria-label="Priyanshu Mishra — Technical Workbench Hero with systems topology diagram">
+  <rect width="896" height="270" rx="6" fill="#0E1114" stroke="#262C34" stroke-width="1"/>
+  <g stroke="#171C22" stroke-width="0.8"><line x1="24" y1="0" x2="24" y2="270"/><line x1="48" y1="0" x2="48" y2="270"/><line x1="72" y1="0" x2="72" y2="270"/><line x1="96" y1="0" x2="96" y2="270"/><line x1="120" y1="0" x2="120" y2="270"/><line x1="144" y1="0" x2="144" y2="270"/><line x1="168" y1="0" x2="168" y2="270"/><line x1="192" y1="0" x2="192" y2="270"/><line x1="216" y1="0" x2="216" y2="270"/><line x1="240" y1="0" x2="240" y2="270"/><line x1="264" y1="0" x2="264" y2="270"/><line x1="288" y1="0" x2="288" y2="270"/><line x1="312" y1="0" x2="312" y2="270"/><line x1="336" y1="0" x2="336" y2="270"/><line x1="360" y1="0" x2="360" y2="270"/><line x1="384" y1="0" x2="384" y2="270"/><line x1="408" y1="0" x2="408" y2="270"/><line x1="432" y1="0" x2="432" y2="270"/><line x1="456" y1="0" x2="456" y2="270"/><line x1="480" y1="0" x2="480" y2="270"/><line x1="504" y1="0" x2="504" y2="270"/><line x1="528" y1="0" x2="528" y2="270"/><line x1="552" y1="0" x2="552" y2="270"/><line x1="576" y1="0" x2="576" y2="270"/><line x1="600" y1="0" x2="600" y2="270"/><line x1="624" y1="0" x2="624" y2="270"/><line x1="648" y1="0" x2="648" y2="270"/><line x1="672" y1="0" x2="672" y2="270"/><line x1="696" y1="0" x2="696" y2="270"/><line x1="720" y1="0" x2="720" y2="270"/><line x1="744" y1="0" x2="744" y2="270"/><line x1="768" y1="0" x2="768" y2="270"/><line x1="792" y1="0" x2="792" y2="270"/><line x1="816" y1="0" x2="816" y2="270"/><line x1="840" y1="0" x2="840" y2="270"/><line x1="864" y1="0" x2="864" y2="270"/><line x1="888" y1="0" x2="888" y2="270"/><line x1="0" y1="24" x2="896" y2="24"/><line x1="0" y1="48" x2="896" y2="48"/><line x1="0" y1="72" x2="896" y2="72"/><line x1="0" y1="96" x2="896" y2="96"/><line x1="0" y1="120" x2="896" y2="120"/><line x1="0" y1="144" x2="896" y2="144"/><line x1="0" y1="168" x2="896" y2="168"/><line x1="0" y1="192" x2="896" y2="192"/><line x1="0" y1="216" x2="896" y2="216"/><line x1="0" y1="240" x2="896" y2="240"/><line x1="0" y1="264" x2="896" y2="264"/></g>
+
+  <!-- Corner registration crosshairs -->
+  <g stroke="#8B949E" stroke-width="1">
+    <path d="M 16,24 H 32 M 24,16 V 32"/>
+    <path d="M 864,24 H 880 M 872,16 V 32"/>
+    <path d="M 16,246 H 32 M 24,238 V 254"/>
+    <path d="M 864,246 H 880 M 872,238 V 254"/>
+  </g>
+
+  <!-- Top telemetry strip -->
+  <rect x="40" y="24" width="816" height="28" rx="3" fill="#0E1114" stroke="#262C34" stroke-width="1"/>
+  <circle cx="56" cy="38" r="3.5" fill="#3FB98E"/>
+  <text x="68" y="42" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#E8ECEF" font-weight="600">PRIYANSHU MISHRA</text>
+  <text x="218" y="42" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#8B949E">// INDEPENDENT WORKSHOP</text>
+  <text x="844" y="42" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#8B949E">FRA · MSC FINTECH · REV 2026.12</text>
+
+  <!-- Left main block -->
+  <text x="44" y="106" font-family="'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif" font-size="34" font-weight="700" fill="#E8ECEF" letter-spacing="-0.8">Build systems to understand</text>
+  <text x="44" y="144" font-family="'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif" font-size="34" font-weight="700" fill="#E8ECEF" letter-spacing="-0.8">how things actually work.</text>
+  <text x="44" y="178" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#8B949E">Deterministic financial engines · multi-agent verification ·</text>
+  <text x="44" y="198" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#8B949E">conformal risk forecasting · Rust market simulation · product tools</text>
+
+  <!-- Spec pills -->
+  <rect x="44" y="218" width="112" height="22" rx="3" fill="#0E1114" stroke="#E86F48" stroke-width="1"/>
+  <text x="100" y="232.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#E86F48">01 AI / AGENTS</text>
+  <rect x="166" y="218" width="128" height="22" rx="3" fill="#0E1114" stroke="#3FB98E" stroke-width="1"/>
+  <text x="230" y="232.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#3FB98E">02 MARKETS / MATH</text>
+  <rect x="304" y="218" width="126" height="22" rx="3" fill="#0E1114" stroke="#5892E6" stroke-width="1"/>
+  <text x="367" y="232.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#5892E6">03 SYSTEMS / PROD</text>
+
+  <!-- Right systems topology schematic -->
+  <rect x="556" y="70" width="300" height="170" rx="4" fill="#0E1114" stroke="#262C34" stroke-width="1"/>
+  <text x="570" y="88" font-family="'IBM Plex Mono', monospace" font-size="9" fill="#8B949E">TOPOLOGY // ACTIVE BENCH</text>
+  <line x1="556" y1="96" x2="856" y2="96" stroke="#262C34" stroke-width="0.8"/>
+
+  <!-- Nodes & links -->
+  <g stroke="#8B949E" stroke-width="1" opacity="0.6">
+    <line x1="612" y1="132" x2="706" y2="162"/>
+    <line x1="612" y1="204" x2="706" y2="162"/>
+    <line x1="706" y1="162" x2="800" y2="128"/>
+    <line x1="706" y1="162" x2="800" y2="200"/>
+    <line x1="612" y1="132" x2="800" y2="128" stroke-dasharray="3,3"/>
+  </g>
+  <rect x="574" y="118" width="76" height="26" rx="3" fill="#0E1114" stroke="#E86F48" stroke-width="1.2"/>
+  <text x="612" y="134.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#E8ECEF">CREDIT AI</text>
+  <rect x="574" y="190" width="76" height="26" rx="3" fill="#0E1114" stroke="#3FB98E" stroke-width="1.2"/>
+  <text x="612" y="206.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#E8ECEF">AEGIS RISK</text>
+  <circle cx="706" cy="162" r="22" fill="#0E1114" stroke="#E8ECEF" stroke-width="1.3"/>
+  <text x="706" y="165.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9" fill="#E8ECEF">KERNEL</text>
+  <rect x="762" y="115" width="76" height="26" rx="3" fill="#0E1114" stroke="#5892E6" stroke-width="1.2"/>
+  <text x="800" y="131.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#E8ECEF">APEX SIM</text>
+  <rect x="762" y="187" width="76" height="26" rx="3" fill="#0E1114" stroke="#8B949E" stroke-width="1.2"/>
+  <text x="800" y="203.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#E8ECEF">KODU PAY</text>
+</svg>
